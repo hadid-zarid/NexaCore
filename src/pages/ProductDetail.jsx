@@ -58,7 +58,7 @@ export default function ProductDetail() {
   return (
     <div className="min-h-screen bg-light font-sans text-dark selection:bg-accent selection:text-dark overflow-x-hidden">
       {/* Simple Navbar */}
-      <nav className="w-full bg-white border-b border-gray-200 py-4 shadow-sm z-50 sticky top-0">
+      <nav className="w-full bg-white py-4 shadow-sm z-50 sticky top-0">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
           <Link to="/" className="flex items-center">
             <img src="/images/logo.png" alt="PT RIS Investindo Sarana Logo" className="h-12 md:h-14 object-contain" />

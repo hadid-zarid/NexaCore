@@ -50,11 +50,14 @@ const projects = [
   { title: "Pembangunan Apartemen Sentral", category: "Proyek Swasta", img: "linear-gradient(135deg, #1E3A8A, #4B5563)" },
 ];
 
-const NavLink = ({ href, children, mobile, onClick }) => (
+const NavLink = ({ href, children, mobile, onClick, scrolled }) => (
   <a
     href={href}
     onClick={onClick}
-    className={`hover:text-primary transition-colors duration-300 font-semibold ${mobile ? 'block py-3 text-2xl text-dark' : 'text-sm uppercase tracking-widest text-dark'}`}
+    className={`hover:text-primary transition-colors duration-300 font-semibold ${mobile
+      ? 'block py-3 text-2xl text-dark'
+      : `text-sm uppercase tracking-widest ${scrolled ? 'text-dark' : 'text-white'}`
+      }`}
   >
     {children}
   </a>
@@ -76,12 +79,12 @@ const faqsData = [
 ];
 
 const FAQItem = ({ faq, isOpen, onClick }) => (
-  <motion.div 
+  <motion.div
     initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
     className="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:border-primary/50 transition-colors bg-white mt-4"
   >
-    <button 
-      onClick={onClick} 
+    <button
+      onClick={onClick}
       className="w-full text-left px-6 py-6 lg:px-8 flex justify-between items-center gap-6 focus:outline-none bg-gray-50 hover:bg-gray-100 transition-colors"
     >
       <span className="font-bold text-lg text-dark">{faq.q}</span>
@@ -118,27 +121,32 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-light font-sans text-dark relative selection:bg-accent selection:text-dark">
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-500 border-b border-gray-200 ${isScrolled ? 'glass-panel py-3' : 'bg-white py-5 shadow-sm'}`}>
+      <nav className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'glass-panel py-3 border-b border-gray-200' : 'bg-transparent py-5'}`}>
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
           <div className="flex items-center gap-3">
             <Link to="/" className="flex items-center">
-              <img src="/images/logo.png" alt="PT RIS Investindo Sarana Logo" className="h-16 md:h-20 object-contain" />
+              <div className={`transition-all duration-500 rounded-2xl p-2 ${!isScrolled ? 'bg-white/10 backdrop-blur-md border border-white/20 shadow-lg shadow-black/10' : ''}`}>
+                <img src="/images/logo.png" alt="PT RIS Investindo Sarana Logo" className="h-14 md:h-16 object-contain" />
+              </div>
             </Link>
           </div>
 
           <div className="hidden lg:flex gap-8 items-center">
-            <NavLink href="#about">Tentang</NavLink>
-            <NavLink href="#products">Produk</NavLink>
-            <NavLink href="#partners">Mitra</NavLink>
-            <NavLink href="#contact">Kontak</NavLink>
+            <NavLink href="#about" scrolled={isScrolled}>Tentang</NavLink>
+            <NavLink href="#products" scrolled={isScrolled}>Produk</NavLink>
+            <NavLink href="#partners" scrolled={isScrolled}>Mitra</NavLink>
+            <NavLink href="#contact" scrolled={isScrolled}>Kontak</NavLink>
           </div>
 
-          <button className="hidden lg:flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-red-800 text-white rounded font-medium transition-all group">
+          <button className={`hidden lg:flex items-center gap-2 px-6 py-2.5 font-medium transition-all group rounded border ${isScrolled
+            ? 'bg-primary border-primary hover:bg-red-800 text-white'
+            : 'bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm'
+            }`}>
             Pesan Sekarang
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </button>
 
-          <button className="lg:hidden text-dark" onClick={() => setIsMobileMenuOpen(true)}>
+          <button className={`lg:hidden transition-colors ${isScrolled ? 'text-dark' : 'text-white'}`} onClick={() => setIsMobileMenuOpen(true)}>
             <Menu className="w-8 h-8" />
           </button>
         </div>
@@ -172,78 +180,68 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center py-32 overflow-hidden bg-industrial border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="relative min-h-screen pt-36 pb-20 lg:pt-44 lg:pb-32 flex items-center overflow-hidden">
+
+        {/* Full Spread Background Image */}
+        <div className="absolute inset-0 w-full h-full z-0">
+          <img
+            src="/images/gambar%20gudang.jpg"
+            alt="Gudang PT Ris Investindo Sarana"
+            className="w-full h-full object-cover object-top lg:object-[center_20%]"
+          />
+        </div>
+
+        {/* The Professional "Gradasi" (Gradient Overlay) */}
+        {/* Desktop: Solid dark blue on the left, fading to transparent on the right */}
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0b1b36] via-[#0b1b36]/90 to-transparent z-0"></div>
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0b1b36] via-transparent to-transparent z-0 w-2/3"></div>
+
+        {/* Mobile: Solid dark blue on the top, fading to the bottom */}
+        <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#0b1b36] via-[#0b1b36]/90 to-black/30 z-0"></div>
+
+        {/* Content Area */}
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full mt-10 lg:mt-0">
           <motion.div
             initial="hidden" animate="visible" variants={staggerContainer}
-            className="max-w-2xl"
+            className="max-w-3xl"
           >
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-3 px-4 py-2 rounded border border-primary/30 bg-primary/10 mb-6">
-              <span className="w-2 h-2 rounded-full bg-primary"></span>
-              <span className="text-sm font-bold tracking-wide text-primary uppercase">Tangguh & Terpercaya</span>
+            <motion.div variants={fadeInUp} className="inline-flex items-center gap-4 px-5 py-2.5 rounded border border-white/20 bg-white/10 backdrop-blur-sm mb-8 shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.8)]"></span>
+              <span className="text-xs font-black tracking-widest text-white uppercase">Distributor Resmi</span>
             </motion.div>
 
-            <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-dark">
-              Distributor Semen <br />
-              <span className="text-primary">Terlengkap & Terpercaya</span>
+            <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-[4.5rem] font-black leading-[1.1] mb-6 text-white tracking-tight drop-shadow-lg">
+              Distributor  <br />
+              Mitra <span className="text-blue-400">Nasional.</span>
             </motion.h1>
 
-            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-gray-600 max-w-xl mb-10 font-medium leading-relaxed">
-              Kebutuhan konstruksi menjadi lebih mudah. Kami menyediakan suplai semen berkualitas dari brand terkemuka: Semen Padang, Dynamix, dan Merdeka.
+            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-gray-300 mb-10 font-medium leading-relaxed max-w-2xl drop-shadow">
+              Kapasitas gudang besar untuk memenuhi suplai Semen Padang, Dynamix, dan Merdeka. Kami menjamin distribusi yang cepat, efisien, dan tepat waktu ke seluruh proyek Anda.
             </motion.p>
 
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
-              <button className="px-8 py-4 bg-primary text-white font-bold rounded hover:bg-black transition-colors flex items-center justify-center gap-2 group">
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 mb-16">
+              <button className="px-8 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-all duration-300 flex items-center justify-center gap-3 w-full sm:w-auto shadow-lg shadow-blue-500/30">
                 Hubungi Marketing
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-5 h-5" />
               </button>
-              <a href="#products" className="px-8 py-4 bg-white border border-gray-300 text-dark font-bold rounded hover:bg-gray-50 transition-colors text-center inline-flex justify-center items-center">
-                Lihat Produk
+              <a href="#products" className="px-8 py-4 bg-white/10 border border-white/20 backdrop-blur-sm text-white font-bold rounded-lg hover:bg-white/20 transition-all duration-300 text-center flex justify-center items-center w-full sm:w-auto shadow-sm">
+                Eksplorasi Produk
               </a>
             </motion.div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative hidden lg:block"
-          >
-            <div className="relative w-full aspect-square flex items-center justify-center">
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-                className="absolute inset-0 border-[30px] border-primary/5 rounded-full"
-              />
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-                className="absolute inset-8 border-[20px] border-blue-500/5 rounded-full"
-              />
-
-              <div className="relative z-10 w-full h-full flex items-center justify-center">
-                <motion.div
-                  animate={{ y: [0, -15, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute top-10 left-10 p-6 bg-white/80 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-2xl border border-white/50 z-20"
-                >
-                  <img src="/images/semen-padang.png" alt="Semen Padang" className="h-40 object-contain drop-shadow-xl" />
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, -20, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                  className="absolute bottom-10 right-10 p-6 bg-white/80 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-xl border border-white/50 z-30"
-                >
-                  <img src="/images/semen-dynamix.png" alt="Semen Dynamix" className="h-40 object-contain drop-shadow-xl" />
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [0, -10, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-10 bg-white/90 backdrop-blur-xl rounded-2xl flex items-center justify-center shadow-[0_30px_60px_rgba(0,0,0,0.15)] border border-white z-40 transform scale-110"
-                >
-                  <img src="/images/semen-merdeka.png" alt="Semen Merdeka" className="h-56 object-contain drop-shadow-2xl" />
-                </motion.div>
+            <motion.div
+              variants={fadeInUp}
+              className="flex items-center gap-5 p-5 bg-[#081226]/80 backdrop-blur-md rounded-2xl border border-white/10 shadow-2xl w-full md:w-auto"
+            >
+              <div className="w-14 h-14 bg-blue-500/20 flex items-center justify-center rounded-xl border border-blue-500/30 shrink-0">
+                <Building2 className="w-7 h-7 text-blue-400" />
               </div>
-            </div>
+              <div>
+                <h4 className="font-black text-xl text-white mb-1">Stok Gudang Penuh</h4>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Ribuan Sak Siap Kirim</p>
+              </div>
+            </motion.div>
+
           </motion.div>
         </div>
       </section>
@@ -374,14 +372,14 @@ export default function Home() {
             <h2 className="text-xs font-black text-primary tracking-widest uppercase mb-4">Pusat Bantuan</h2>
             <h3 className="text-3xl md:text-5xl font-black leading-tight text-dark">FAQ & Pertanyaan Rutin</h3>
           </motion.div>
-          
+
           <div className="flex flex-col">
             {faqsData.map((faq, idx) => (
-              <FAQItem 
-                key={idx} 
-                faq={faq} 
-                isOpen={openFaqIndex === idx} 
-                onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)} 
+              <FAQItem
+                key={idx}
+                faq={faq}
+                isOpen={openFaqIndex === idx}
+                onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
               />
             ))}
           </div>
@@ -458,12 +456,12 @@ export default function Home() {
                   const nama = formData.get("nama");
                   const produk = formData.get("produk");
                   const detail = formData.get("detail");
-                  
-                  if(!nama || !detail) {
+
+                  if (!nama || !detail) {
                     alert("Mohon lengkapi Nama dan Detail Pengiriman.");
                     return;
                   }
-                  
+
                   const message = `Halo Sales PT Ris Investindo Sarana,\nSaya *${nama}*.\nSaya tertarik dengan produk *${produk}*.\n\nDetail Permintaan:\n${detail}\n\nMohon informasi quotation harganya. Terima kasih.`;
                   const encodedMessage = encodeURIComponent(message);
                   window.open(`https://wa.me/6281372044275?text=${encodedMessage}`, "_blank");
@@ -503,7 +501,7 @@ export default function Home() {
             <h3 className="text-3xl md:text-5xl font-black leading-tight text-dark">Kunjungi Kantor Pusat</h3>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -519,27 +517,27 @@ export default function Home() {
               referrerPolicy="no-referrer-when-downgrade"
               title="Lokasi Kantor Pusat PT Ris Investindo Sarana"
             ></iframe>
-            
+
             {/* Interior shadow for depth */}
             <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_30px_rgba(0,0,0,0.1)]"></div>
-            
+
             {/* Floating Glassmorphic Info Box */}
             <div className="absolute bottom-4 left-4 right-4 md:right-auto md:bottom-10 md:left-10 bg-white/95 backdrop-blur-xl p-6 md:p-8 rounded-xl shadow-xl border border-white/80 md:max-w-sm transform md:hover:-translate-y-2 transition-all duration-500">
-               <div className="flex flex-col">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 text-primary">
-                      <MapPin className="w-6 h-6" />
-                    </div>
-                    <h4 className="font-bold text-lg text-dark">Gedung Pusat Operasional</h4>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 text-primary">
+                    <MapPin className="w-6 h-6" />
                   </div>
-                  <p className="text-sm font-medium text-gray-600 mb-6 leading-relaxed">
-                    Jl. By Pass Baru No.3, Tj. Saba Pitameh Nan XX, Kec. Lubuk Begalung, Kota Padang, Sumatera Barat 25224
-                  </p>
-                  <a href="https://maps.google.com/maps?q=Jl.+By+Pass+Baru+No.3,+Tj.+Saba+Pitameh+Nan+XX,+Kec.+Lubuk+Begalung,+Kota+Padang,+Sumatera+Barat+25224" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-bold rounded text-xs uppercase tracking-widest hover:bg-black transition-colors gap-2 w-full group/btn">
-                    Dapatkan Penunjuk Arah
-                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                  </a>
-               </div>
+                  <h4 className="font-bold text-lg text-dark">Gedung Pusat Operasional</h4>
+                </div>
+                <p className="text-sm font-medium text-gray-600 mb-6 leading-relaxed">
+                  Jl. By Pass Baru No.3, Tj. Saba Pitameh Nan XX, Kec. Lubuk Begalung, Kota Padang, Sumatera Barat 25224
+                </p>
+                <a href="https://maps.google.com/maps?q=Jl.+By+Pass+Baru+No.3,+Tj.+Saba+Pitameh+Nan+XX,+Kec.+Lubuk+Begalung,+Kota+Padang,+Sumatera+Barat+25224" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-bold rounded text-xs uppercase tracking-widest hover:bg-black transition-colors gap-2 w-full group/btn">
+                  Dapatkan Penunjuk Arah
+                  <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>
